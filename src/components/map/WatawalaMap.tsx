@@ -1,13 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import L from 'leaflet'
-import {
-  ChevronDown,
-  Crosshair,
-  Layers,
-  Minus,
-  RotateCcw,
-  Trees,
-} from 'lucide-react'
+import { ChevronDown, Minus, RotateCcw } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useTranslation } from '../../context/LanguageContext'
 import { loadPlantationGeoJson, WATAWALA_METADATA } from '../../utils/layerLoader'
@@ -932,9 +925,6 @@ export const WatawalaMap: React.FC<WatawalaMapProps> = ({
             aria-label={t('layers.expandAria')}
             title={t('layers.expandTitle')}
           >
-            <span className="layer-controller-pill__icon">
-              <Layers size={15} />
-            </span>
             <span className="layer-controller-pill__text">
               <strong>{t('layers.title')}</strong>
               <span className="layer-count-chip">{t('layers.activeCount', { count: activeLayersCount })}</span>
@@ -948,7 +938,6 @@ export const WatawalaMap: React.FC<WatawalaMapProps> = ({
             <div className="map-card__header">
               <div className="layer-controller-header__title">
                 <h2>
-                  <Layers size={15} />
                   <span>{t('layers.title')}</span>
                   <span className="layer-count-chip">{t('layers.activeCount', { count: activeLayersCount })}</span>
                   <span
@@ -1121,7 +1110,6 @@ export const WatawalaMap: React.FC<WatawalaMapProps> = ({
                   aria-expanded={isTreesOpen}
                 >
                   <span className="category-title" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Trees size={13} style={{ color: '#298d6d' }} />
                     <span>{t('watawala.treesCategory')}</span>
                   </span>
                   <span className="category-meta">

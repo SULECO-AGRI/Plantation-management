@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ChevronDown, LogOut, Mail, MapPin, Phone, User } from 'lucide-react'
+import { ChevronDown, User } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useTranslation } from '../../context/LanguageContext'
@@ -84,7 +84,6 @@ export const RoleSwitcher: React.FC = () => {
               {currentUser.roleTitle || getRoleDisplayName(currentUser.role)}
             </div>
             <div style={{ fontSize: '11px', color: 'var(--text-muted)', marginTop: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}>
-              <MapPin size={11} />
               <span>
                 {currentUser.assignedField ? `${currentUser.assignedField}, ` : ''}{currentUser.divisionScope || currentUser.assignedDivision || 'Weddamulla'}
               </span>
@@ -95,7 +94,6 @@ export const RoleSwitcher: React.FC = () => {
           <div style={{ padding: '10px 0', fontSize: '12px', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
             {currentUser.email && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Mail size={13} color="var(--text-muted)" />
                 <span style={{ fontSize: '12px', color: 'var(--text-muted)', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {currentUser.email}
                 </span>
@@ -103,7 +101,6 @@ export const RoleSwitcher: React.FC = () => {
             )}
             {currentUser.phone && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Phone size={13} color="var(--text-muted)" />
                 <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                   {currentUser.phone}
                 </span>
@@ -142,7 +139,6 @@ export const RoleSwitcher: React.FC = () => {
                 e.currentTarget.style.borderColor = '#fecaca'
               }}
             >
-              <LogOut size={15} />
               <span>{t('roles.logOut')}</span>
             </button>
           </div>

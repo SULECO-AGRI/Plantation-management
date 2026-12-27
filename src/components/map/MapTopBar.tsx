@@ -1,4 +1,4 @@
-import { Crosshair, Search, X } from 'lucide-react'
+import { Search, X } from 'lucide-react'
 import type { SearchHit } from '../../types/gis'
 import type { Worker } from '../../types/workforce'
 import { useTranslation } from '../../context/LanguageContext'
@@ -73,7 +73,7 @@ export function MapTopBar({
       </div>
 
       <button className="estate-chip" type="button" onClick={onResetView}>
-        <Crosshair size={15} /> {displayEstateLabel}
+        {displayEstateLabel}
       </button>
 
       {locatedWorker && (

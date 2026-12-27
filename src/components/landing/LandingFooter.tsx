@@ -1,4 +1,4 @@
-import { Globe, Mail, MapPin, Phone } from 'lucide-react'
+import { Globe, Mail, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from '../../context/LanguageContext'
 import { CropLensBrand } from '../navigation/CropLensBrand'
@@ -23,11 +23,9 @@ export function LandingFooter() {
 
             <div className="footer-contact-list">
               <div className="footer-contact-item">
-                <MapPin size={15} />
                 <span>{t('landing.footer.address')}</span>
               </div>
               <div className="footer-contact-item">
-                <Mail size={15} />
                 <span>info@plantationmanagement.lk</span>
               </div>
             </div>

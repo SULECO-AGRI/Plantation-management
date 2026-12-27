@@ -1,5 +1,4 @@
 import React from 'react'
-import { Globe } from 'lucide-react'
 import { useTranslation } from '../../context/LanguageContext'
 
 export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className = '' }) => {
@@ -11,9 +10,6 @@ export const LanguageSwitcher: React.FC<{ className?: string }> = ({ className =
       role="group"
       aria-label="Language selection"
     >
-      <div className="lang-switcher__icon" aria-hidden="true">
-        <Globe size={13} />
-      </div>
       <div className="lang-switcher__pills">
         <button
           type="button"

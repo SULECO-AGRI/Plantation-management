@@ -1,21 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import {
-  AlertTriangle,
-  BarChart3,
-  CheckCircle2,
-  ChevronDown,
-  ClipboardList,
-  Database,
-  Layers,
-  MapPin,
-  MapPinned,
-  Package,
-  PieChart,
-  Ruler,
-  Sprout,
-  Users,
-  X,
-} from 'lucide-react'
+import { ChevronDown, X } from 'lucide-react'
 import {
   featureSubtitle,
   featureTitle,
@@ -408,7 +392,6 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
         <div>
           <div className="feature-panel__badges">
             <span className="entity-kind-badge">
-              {isDivision ? <Layers size={11} /> : <Sprout size={11} />}
               {isDivision ? t('featureDetail.division') : t('featureDetail.field')}
             </span>
             {localizedLayerLabel ? (
@@ -433,7 +416,6 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
         <div className="detail-metrics">
           {area && (
             <article>
-              <Ruler size={17} />
               <span>
                 <small>{isDivision ? t('featureDetail.divisionArea') : t('featureDetail.fieldArea')}</small>
                 <strong>{area.primary}</strong>
@@ -442,7 +424,6 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
             </article>
           )}
           <article>
-            <MapPinned size={17} />
             <span>
               <small>{t('featureDetail.geoCenter')}</small>
               <strong>{validCenter.lat.toFixed(5)}°N</strong>
@@ -551,7 +532,6 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
 
               <div className="plot-stat-card plot-stat-card--red">
                 <div className="plot-stat-alert-row">
-                  <AlertTriangle size={14} className="plot-alert-icon" />
                   <span className="plot-stat-num plot-stat-num--red">{animatedOverdue}</span>
                 </div>
                 <span className="plot-stat-label">{t('featureDetail.overdueTasks')}</span>
@@ -567,9 +547,6 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
           style={{ marginBottom: '14px' }}
         >
           <div className="plot-kpi-tile">
-            <div className="plot-kpi-icon-wrap">
-              <Sprout size={14} />
-            </div>
             <div className="plot-kpi-content">
               <span className="plot-kpi-title">{isDivision ? t('featureDetail.crops') : t('featureDetail.cropCultivar')}</span>
               <span className="plot-kpi-value">{stats.cultivar}</span>
@@ -577,9 +554,6 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
           </div>
 
           <div className="plot-kpi-tile">
-            <div className="plot-kpi-icon-wrap">
-              <ClipboardList size={14} />
-            </div>
             <div className="plot-kpi-content">
               <span className="plot-kpi-title">{t('featureDetail.activeTasks')}</span>
               <span className="plot-kpi-value">{animatedTasks} {t('featureDetail.orders')}</span>
@@ -587,9 +561,6 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
           </div>
 
           <div className="plot-kpi-tile">
-            <div className="plot-kpi-icon-wrap">
-              <Users size={14} />
-            </div>
             <div className="plot-kpi-content">
               <span className="plot-kpi-title">{t('featureDetail.fieldLabor')}</span>
               <span className="plot-kpi-value">{animatedLabor} {t('featureDetail.active')}</span>
@@ -597,9 +568,6 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
           </div>
 
           <div className="plot-kpi-tile">
-            <div className="plot-kpi-icon-wrap">
-              <Package size={14} />
-            </div>
             <div className="plot-kpi-content">
               <span className="plot-kpi-title">{t('featureDetail.estHarvest')}</span>
               <span className="plot-kpi-value">{formatNumber(animatedHarvest, 0)} Kg</span>
@@ -611,7 +579,7 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
         {isDivision && breakdown && (
           <div className="landuse-section">
             <div className="attribute-heading">
-              <span><PieChart size={13} /> {t('featureDetail.landUseAllocation')}</span>
+              <span>{t('featureDetail.landUseAllocation')}</span>
               {breakdown.estateSharePct !== undefined && (
                 <span className="share-pill">{formatNumber(breakdown.estateSharePct, 2)}{t('featureDetail.ofEstate')}</span>
               )}
@@ -663,7 +631,6 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
               aria-expanded={openCategories.workforce}
             >
               <span>
-                <Users size={13} />
                 {t('featureDetail.workforceSupervision')}
               </span>
               <ChevronDown
@@ -734,7 +701,6 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
               aria-expanded={openCategories.agronomy}
             >
               <span>
-                <Sprout size={13} />
                 {t('featureDetail.agronomyOperations')}
               </span>
               <ChevronDown
@@ -816,7 +782,6 @@ export function FeatureDetailPanel({ selection, onClose }: Props) {
                 aria-expanded={openCategories.gis}
               >
                 <span>
-                  <Database size={13} />
                   {t('featureDetail.gisDatasetAttributes')}
                 </span>
                 <ChevronDown

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import L from 'leaflet'
-import { Check, ChevronUp, Globe, Map as MapIcon, Minus } from 'lucide-react'
+import { Check, ChevronUp, Minus } from 'lucide-react'
 import { useTranslation } from '../../context/LanguageContext'
 
 type Props = {
@@ -64,9 +64,6 @@ export function BaseMapSwitcher({
         aria-label={t('basemap.expand')}
         title={t('basemap.expand')}
       >
-        <span className="modern-basemap-pill__icon">
-          {isSatelliteActive ? <Globe size={15} /> : <MapIcon size={15} />}
-        </span>
         <span className="modern-basemap-pill__text">
           <strong>{isSatelliteActive ? t('basemap.satellite') : t('basemap.streetMap')}</strong>
           {isRgbActive && <span className="modern-basemap-badge">RGB HD</span>}
@@ -116,7 +113,6 @@ export function BaseMapSwitcher({
             </span>
             <span className="modern-basemap-title">{t('basemap.osm')}</span>
           </div>
-          <MapIcon size={14} className="modern-basemap-icon" />
         </button>
 
         {/* Google Satellite Option */}
@@ -132,7 +128,6 @@ export function BaseMapSwitcher({
             </span>
             <span className="modern-basemap-title">{t('basemap.satellite')}</span>
           </div>
-          <Globe size={14} className="modern-basemap-icon" />
         </button>
       </div>
 

@@ -1,10 +1,5 @@
 import { useState } from 'react'
-import {
-  ChevronDown,
-  Layers,
-  Minus,
-  RotateCcw,
-} from 'lucide-react'
+import { ChevronDown, Minus, RotateCcw } from 'lucide-react'
 import {
   ANALYSIS_RASTER_LAYERS,
   CARTOGRAPHIC_COLORS,
@@ -145,9 +140,6 @@ export function LayerController({
         aria-label={t('layers.expandAria')}
         title={t('layers.expandTitle')}
       >
-        <span className="layer-controller-pill__icon">
-          <Layers size={15} />
-        </span>
         <span className="layer-controller-pill__text">
           <strong>{t('layers.title')}</strong>
           <span className="layer-count-chip">{t('layers.activeCount', { count: totalThematicActive })}</span>
@@ -163,7 +155,6 @@ export function LayerController({
       <div className="map-card__header">
         <div className="layer-controller-header__title">
           <h2>
-            <Layers size={15} />
             <span>{t('layers.title')}</span>
             <span className="layer-count-chip">{t('layers.activeCount', { count: totalThematicActive })}</span>
             <span

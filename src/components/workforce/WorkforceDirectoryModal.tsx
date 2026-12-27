@@ -1,13 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import {
-  Filter,
-  MapPin,
-  Phone,
-  Scale,
-  Search,
-  User,
-  Users,
-} from 'lucide-react'
+import { Phone, Search } from 'lucide-react'
 import { Badge } from '../common/Badge'
 import { Modal } from '../common/Modal'
 import { useWorkforce } from '../../context/WorkforceContext'
@@ -210,7 +202,6 @@ export const WorkforceDirectoryModal: React.FC<WorkforceDirectoryModalProps> = (
       onClose={onClose}
       title={modalTitle}
       subtitle={modalSubtitle}
-      icon={<Users size={20} />}
       maxWidth="xl"
     >
       <div className="workforce-directory">
@@ -393,7 +384,6 @@ export const WorkforceDirectoryModal: React.FC<WorkforceDirectoryModalProps> = (
                           onClick={() => handleLocate(worker)}
                           title={t('employees.titleLocate')}
                         >
-                          <MapPin size={13} />
                           <span>{t('employees.btnMap')}</span>
                         </button>
                         {isFieldOfficer && (worker.role === 'worker' || (worker.role as string) === 'harvester') && (
@@ -403,7 +393,6 @@ export const WorkforceDirectoryModal: React.FC<WorkforceDirectoryModalProps> = (
                             onClick={() => handleQuickWeighIn(worker)}
                             title={t('employees.titleRecordWeigh')}
                           >
-                            <Scale size={13} />
                             <span>{t('employees.btnWeigh')}</span>
                           </button>
                         )}

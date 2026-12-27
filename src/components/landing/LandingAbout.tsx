@@ -1,4 +1,3 @@
-import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from '../../context/LanguageContext'
 
@@ -49,7 +48,6 @@ export function LandingAbout() {
             </p>
             <Link to="/map" className="link-arrow">
               <span>{t('landing.about.exploreAnalytics')}</span>
-              <ArrowRight size={14} />
             </Link>
           </div>
         </div>

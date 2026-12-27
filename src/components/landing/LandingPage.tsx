@@ -1,3 +1,4 @@
+import { LandingNav } from './LandingNav'
 import { LandingHero } from './LandingHero'
 import { LandingAbout } from './LandingAbout'
 import { LandingOfferings } from './LandingOfferings'
@@ -10,6 +11,8 @@ export function LandingPage() {
   return (
     <div className="landing-layout">
       <ScrollProgressBar />
+      {/* Sibling of the sections, so the sticky header stays put for the whole page */}
+      <LandingNav />
       <LandingHero />
       <LandingAbout />
       <LandingOfferings />

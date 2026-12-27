@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { ArrowRight, LogIn, LogOut, Menu, Sparkles, User, X } from 'lucide-react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { LogOut, Menu, X } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useTranslation } from '../../context/LanguageContext'
@@ -8,15 +8,63 @@ import { LoginModal } from '../navigation/LoginModal'
 import { CropLensBrand } from '../navigation/CropLensBrand'
 import type { UserRole } from '../../types/auth'
 
+const NAV_ITEMS = [
+  { id: 'about', labelKey: 'landing.aboutUs' },
+  { id: 'offerings', labelKey: 'landing.services' },
+  { id: 'operations', labelKey: 'landing.operationsNav' },
+]
+
 export function LandingNav() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [activeSection, setActiveSection] = useState<string | null>(null)
+  const drawerRef = useRef<HTMLDialogElement>(null)
+  const drawerId = useId()
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false)
   const { currentUser, isAuthenticated, logout, getRoleDefaultTab } = useAuth()
   const { t } = useTranslation()
   const navigate = useNavigate()
 
-  const toggleMobileMenu = () => setMobileMenuOpen((prev) => !prev)
-  const closeMobileMenu = () => setMobileMenuOpen(false)
+  // Native modal <dialog>: the browser supplies Escape, inert background and focus return.
+  const openMobileMenu = () => {
+    drawerRef.current?.showModal()
+    setMobileMenuOpen(true)
+  }
+  const closeMobileMenu = () => drawerRef.current?.close()
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 8)
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  // Mark the link whose section crosses the middle of the viewport
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(({ target, isIntersecting }) => {
+          setActiveSection((prev) => (isIntersecting ? target.id : prev === target.id ? null : prev))
+        })
+      },
+      { rootMargin: '-50% 0px -50% 0px' },
+    )
+    NAV_ITEMS.forEach(({ id }) => {
+      const section = document.getElementById(id)
+      if (section) observer.observe(section)
+    })
+    return () => observer.disconnect()
+  }, [])
+
+  // The drawer only exists below lg; never leave it open behind the desktop nav
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    const handleChange = () => {
+      if (desktop.matches) drawerRef.current?.close()
+    }
+    desktop.addEventListener('change', handleChange)
+    return () => desktop.removeEventListener('change', handleChange)
+  }, [])
 
   const handleLogout = async () => {
     await logout()
@@ -41,117 +89,151 @@ export function LandingNav() {
   const userPlantationParam = (currentUser?.plantationScope || '').toLowerCase() === 'watawala' ? 'watawala' : 'agalawatte'
   const userMapUrl = `/map?plantation=${userPlantationParam}`
 
+  const renderNavLinks = (className: string, onClick?: () => void) =>
+    NAV_ITEMS.map(({ id, labelKey }) => (
+      <a
+        key={id}
+        href={`#${id}`}
+        className={className}
+        aria-current={activeSection === id ? 'location' : undefined}
+        onClick={onClick}
+      >
+        {t(labelKey)}
+      </a>
+    ))
+
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header ${isScrolled ? 'site-header--scrolled' : ''}`}>
         <div className="site-header__container">
-          <nav className="site-nav" aria-label="Main Navigation">
-            <Link to="/" className="nav-brand" onClick={closeMobileMenu} title="Spatio Agri - Plantation Management">
-              <CropLensBrand />
-            </Link>
+          <Link to="/" className="nav-brand" title="Spatio Agri - Plantation Management">
+            <CropLensBrand theme={isScrolled ? 'dark' : 'light'} />
+          </Link>
 
-            <div className="nav-menu">
-              <a href="#about" className="nav-link">{t('landing.aboutUs')}</a>
-              <a href="#offerings" className="nav-link">{t('landing.services')}</a>
-              <a href="#operations" className="nav-link">{t('landing.operationsNav')}</a>
-            </div>
+          <nav className="nav-menu" aria-label="Main Navigation">
+            {renderNavLinks('nav-link')}
+          </nav>
 
-            <div className="nav-actions">
-              <LanguageSwitcher />
+          <div className="nav-actions">
+            <LanguageSwitcher className="nav-lang" />
 
-              {/* Authenticated: Show GIS Map button + subtle logout */}
-              {isAuthenticated && currentUser ? (
-                <div className="nav-user-cluster">
-                  <Link
-                    to={userMapUrl}
-                    className="btn btn--nav"
-                    title={`Open GIS Map (${getRoleDestinationLabel(currentUser.role)})`}
-                  >
-                    {t('landing.gisMap')}
-                  </Link>
-
-                  <button
-                    type="button"
-                    className="btn-icon-logout"
-                    onClick={handleLogout}
-                    title={`Logged in as ${currentUser.name} (${currentUser.roleTitle}). Click to sign out.`}
-                    aria-label="Sign Out"
-                  >
-                    <LogOut size={15} />
-                  </button>
+            {/* Authenticated: account, GIS Map button and logout */}
+            {isAuthenticated && currentUser ? (
+              <div className="nav-user-cluster">
+                <div className="nav-user">
+                  <strong>{currentUser.name}</strong>
+                  <span>{currentUser.roleTitle}</span>
                 </div>
-              ) : (
-                /* Unauthenticated: Show only simple Login button */
+
+                <Link
+                  to={userMapUrl}
+                  className="btn btn--nav"
+                  title={`Open GIS Map (${getRoleDestinationLabel(currentUser.role)})`}
+                >
+                  {t('landing.gisMap')}
+                </Link>
+
                 <button
                   type="button"
-                  className="btn btn--nav"
-                  onClick={() => setIsLoginModalOpen(true)}
-                  title="Sign In to Spatio Agri PM Portal"
+                  className="btn-icon-logout"
+                  onClick={handleLogout}
+                  title={`Logged in as ${currentUser.name} (${currentUser.roleTitle}). Click to sign out.`}
+                  aria-label="Sign Out"
                 >
-                  {t('landing.login')}
+                  <LogOut size={16} />
                 </button>
-              )}
-
+              </div>
+            ) : (
+              /* Unauthenticated: Show only simple Login button */
               <button
                 type="button"
-                className="nav-mobile-toggle"
-                onClick={toggleMobileMenu}
-                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                aria-expanded={mobileMenuOpen}
+                className="btn btn--nav"
+                onClick={() => setIsLoginModalOpen(true)}
+                title="Sign In to Spatio Agri PM Portal"
               >
-                {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+                {t('landing.login')}
               </button>
-            </div>
-          </nav>
+            )}
+
+            <button
+              type="button"
+              className="nav-mobile-toggle"
+              onClick={openMobileMenu}
+              aria-label="Open navigation menu"
+              aria-haspopup="dialog"
+              aria-expanded={mobileMenuOpen}
+              aria-controls={drawerId}
+            >
+              <Menu size={20} />
+            </button>
+          </div>
         </div>
+      </header>
 
-        {/* Mobile Drawer Dropdown */}
-        {mobileMenuOpen && (
-          <div className="nav-mobile-drawer">
-            <div className="nav-mobile-menu">
-              <a href="#about" className="nav-mobile-link" onClick={closeMobileMenu}>{t('landing.aboutUs')}</a>
-              <a href="#offerings" className="nav-mobile-link" onClick={closeMobileMenu}>{t('landing.services')}</a>
-              <a href="#operations" className="nav-mobile-link" onClick={closeMobileMenu}>{t('landing.operationsNav')}</a>
-            </div>
+      {/* Mobile drawer: outside <header>, whose backdrop-filter would trap fixed children */}
+      <dialog
+        ref={drawerRef}
+        id={drawerId}
+        className="nav-drawer"
+        aria-label="Navigation menu"
+        onClose={() => setMobileMenuOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) closeMobileMenu()
+        }}
+      >
+        <div className="nav-drawer__panel">
+          <div className="nav-drawer__top">
+            <LanguageSwitcher />
+            <button
+              type="button"
+              className="nav-drawer__close"
+              onClick={closeMobileMenu}
+              aria-label="Close navigation menu"
+            >
+              <X size={20} />
+            </button>
+          </div>
 
-            <div className="nav-mobile-action">
-              {isAuthenticated && currentUser ? (
-                <div className="nav-mobile-user-box">
-                  <Link
-                    to={userMapUrl}
-                    className="btn btn--nav-mobile"
-                    onClick={closeMobileMenu}
-                  >
-                    {t('landing.gisMap')}
-                  </Link>
-                  <button
-                    type="button"
-                    className="nav-mobile-logout-link"
-                    onClick={() => {
-                      handleLogout()
-                      closeMobileMenu()
-                    }}
-                  >
-                    <LogOut size={14} />
-                    <span>{t('landing.signOut')} ({currentUser.name})</span>
-                  </button>
+          <nav className="nav-drawer__links" aria-label="Mobile Navigation">
+            {renderNavLinks('nav-drawer__link', closeMobileMenu)}
+          </nav>
+
+          <div className="nav-drawer__account">
+            {isAuthenticated && currentUser ? (
+              <>
+                <div className="nav-user">
+                  <strong>{currentUser.name}</strong>
+                  <span>{currentUser.roleTitle}</span>
                 </div>
-              ) : (
+                <Link to={userMapUrl} className="btn btn--nav" onClick={closeMobileMenu}>
+                  {t('landing.gisMap')}
+                </Link>
                 <button
                   type="button"
-                  className="btn btn--nav-mobile"
+                  className="nav-drawer__logout"
                   onClick={() => {
+                    handleLogout()
                     closeMobileMenu()
-                    setIsLoginModalOpen(true)
                   }}
                 >
-                  {t('landing.login')}
+                  <span>{t('landing.signOut')}</span>
                 </button>
-              )}
-            </div>
+              </>
+            ) : (
+              <button
+                type="button"
+                className="btn btn--nav"
+                onClick={() => {
+                  closeMobileMenu()
+                  setIsLoginModalOpen(true)
+                }}
+              >
+                {t('landing.login')}
+              </button>
+            )}
           </div>
-        )}
-      </header>
+        </div>
+      </dialog>
 
       {/* Login Modal */}
       <LoginModal

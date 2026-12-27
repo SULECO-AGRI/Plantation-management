@@ -1,16 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import {
-  Check,
-  CheckCheck,
-  Clock,
-  Layers,
-  MapPin,
-  Search,
-  UserCheck,
-  UserX,
-  Users,
-  X,
-} from 'lucide-react'
+import { Search } from 'lucide-react'
 import { useWorkforce } from '../../context/WorkforceContext'
 import { useAuth } from '../../context/AuthContext'
 import { useTranslation } from '../../context/LanguageContext'
@@ -287,7 +276,6 @@ export const AttendanceMarkingView: React.FC = () => {
             fontWeight: 600,
           }}
         >
-          <Check size={16} color="#059669" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -307,7 +295,6 @@ export const AttendanceMarkingView: React.FC = () => {
         <div className="erp-page-actions" style={{ flexWrap: 'wrap', gap: '10px' }}>
           {/* Field in Charge Selector */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Layers size={15} color="var(--emerald-600)" />
             <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--forest-900)' }}>{t('attendance.fieldInCharge')}</label>
             <select
               value={selectedField}
@@ -330,7 +317,6 @@ export const AttendanceMarkingView: React.FC = () => {
 
           {/* Division Badge */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <MapPin size={14} color="var(--text-muted)" />
             <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
               {localizedDivision} {t('attendance.divisionSuffix')}
             </span>
@@ -447,7 +433,6 @@ export const AttendanceMarkingView: React.FC = () => {
                 boxShadow: '0 2px 4px rgba(31, 107, 82, 0.15)',
               }}
             >
-              <CheckCheck size={14} />
               <span>{t('attendance.btnMarkAllPresent')}</span>
             </button>
 
@@ -469,7 +454,6 @@ export const AttendanceMarkingView: React.FC = () => {
                 gap: '6px',
               }}
             >
-              <UserX size={14} />
               <span>{t('attendance.btnMarkAllAbsent')}</span>
             </button>
           </div>
@@ -493,7 +477,6 @@ export const AttendanceMarkingView: React.FC = () => {
               {filteredWorkers.length === 0 ? (
                 <tr>
                   <td colSpan={7} style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>
-                    <Users size={32} style={{ margin: '0 auto 8px auto', opacity: 0.4 }} />
                     <p style={{ margin: 0 }}>{t('attendance.noLaborersFound', { field: selectedField })}</p>
                   </td>
                 </tr>
@@ -604,7 +587,6 @@ export const AttendanceMarkingView: React.FC = () => {
                               transition: 'all 0.15s ease',
                             }}
                           >
-                            <Check size={12} />
                             <span>{t('attendance.btnPresent')}</span>
                           </button>
 
@@ -627,7 +609,6 @@ export const AttendanceMarkingView: React.FC = () => {
                               transition: 'all 0.15s ease',
                             }}
                           >
-                            <X size={12} />
                             <span>{t('attendance.btnAbsent')}</span>
                           </button>
                         </div>

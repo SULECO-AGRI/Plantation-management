@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react'
-import { CheckCircle, Info, Scale, Sparkles, User, Zap } from 'lucide-react'
 import { Modal } from '../common/Modal'
 import { useHarvest } from '../../context/HarvestContext'
 import { useWorkforce } from '../../context/WorkforceContext'
@@ -116,13 +115,11 @@ export const WeighInModal: React.FC<WeighInModalProps> = ({ isOpen, onClose }) =
       onClose={onClose}
       title={t('harvest.modalTitle')}
       subtitle={t('harvest.modalSubtitle')}
-      icon={<Scale size={18} />}
       maxWidth="md"
     >
       <form onSubmit={handleSubmit} className="weigh-in-form">
         {successMsg && (
           <div className="form-alert form-alert--success">
-            <CheckCircle size={16} />
             <span>{successMsg}</span>
           </div>
         )}

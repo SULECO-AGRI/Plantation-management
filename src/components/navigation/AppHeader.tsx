@@ -1,15 +1,4 @@
 import React from 'react'
-import {
-  CalendarCheck2,
-  CheckCircle2,
-  ClipboardCheck,
-  Layers,
-  MapPin,
-  Package,
-  Scale,
-  Users,
-  Banknote,
-} from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useTranslation } from '../../context/LanguageContext'
@@ -58,7 +47,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           className={`erp-tab-btn ${activeTab === 'map' ? 'erp-tab-btn--active' : ''}`}
           onClick={() => onTabChange('map')}
         >
-          <Layers size={13} />
           <span>{t('nav.gisMap')}</span>
         </button>
 
@@ -67,7 +55,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           className={`erp-tab-btn ${activeTab === 'workforce' ? 'erp-tab-btn--active' : ''}`}
           onClick={() => onTabChange('workforce')}
         >
-          <Users size={13} />
           <span>{t('nav.employees')}</span>
         </button>
 
@@ -76,7 +63,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           className={`erp-tab-btn ${activeTab === 'tasks' ? 'erp-tab-btn--active' : ''}`}
           onClick={() => onTabChange('tasks')}
         >
-          <CalendarCheck2 size={13} />
           <span>{t('nav.tasks')}</span>
         </button>
 
@@ -85,7 +71,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           className={`erp-tab-btn ${activeTab === 'harvest' ? 'erp-tab-btn--active' : ''}`}
           onClick={() => onTabChange('harvest')}
         >
-          <Scale size={13} />
           <span>{t('nav.harvest')}</span>
         </button>
 
@@ -94,7 +79,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
           className={`erp-tab-btn ${activeTab === 'inventory' ? 'erp-tab-btn--active' : ''}`}
           onClick={() => onTabChange('inventory')}
         >
-          <Package size={13} />
           <span>{t('nav.inventory')}</span>
         </button>
 
@@ -106,7 +90,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               onClick={() => onTabChange('attendance')}
               title={t('nav.attendanceTooltip')}
             >
-              <ClipboardCheck size={13} />
               <span>{t('nav.attendance')}</span>
             </button>
 
@@ -116,7 +99,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               onClick={() => onTabChange('daily_harvest')}
               title={t('nav.dailyHarvestTooltip')}
             >
-              <Scale size={13} />
               <span>{t('nav.dailyHarvest')}</span>
             </button>
 
@@ -126,7 +108,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
               onClick={() => onTabChange('daily_salary')}
               title={t('nav.dailySalaryTooltip')}
             >
-              <Banknote size={13} />
               <span>{t('nav.dailySalary')}</span>
             </button>
           </>
@@ -139,7 +120,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({
             onClick={() => onTabChange('daily_salary')}
             title={t('nav.dailySalarySheetsTooltip')}
           >
-            <Banknote size={13} />
             <span>{t('nav.dailySalary')}</span>
           </button>
         )}

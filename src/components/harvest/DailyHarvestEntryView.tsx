@@ -1,17 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import {
-  Calendar,
-  Check,
-  CheckCircle2,
-  Layers,
-  MapPin,
-  Save,
-  Scale,
-  Search,
-  Sun,
-  Sunset,
-  Users,
-} from 'lucide-react'
+import { Search } from 'lucide-react'
 import { useHarvest } from '../../context/HarvestContext'
 import { useWorkforce } from '../../context/WorkforceContext'
 import { useAuth } from '../../context/AuthContext'
@@ -297,7 +285,6 @@ export const DailyHarvestEntryView: React.FC = () => {
             fontWeight: 600,
           }}
         >
-          <Check size={16} color="#059669" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -320,7 +307,6 @@ export const DailyHarvestEntryView: React.FC = () => {
         <div className="erp-page-actions" style={{ flexWrap: 'wrap', gap: '10px' }}>
           {/* Field in Charge Selector */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Layers size={15} color="var(--emerald-600)" />
             <label style={{ fontSize: '12px', fontWeight: 700, color: 'var(--forest-900)' }}>
               {t('dailyHarvest.fieldInCharge')}
             </label>
@@ -345,7 +331,6 @@ export const DailyHarvestEntryView: React.FC = () => {
 
           {/* Date Picker */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Calendar size={15} color="var(--text-muted)" />
             <input
               type="date"
               value={selectedDate}
@@ -376,7 +361,6 @@ export const DailyHarvestEntryView: React.FC = () => {
                 transition: 'all 0.15s ease',
               }}
             >
-              <Sun size={13} />
               <span>{t('dailyHarvest.morningBtn')}</span>
             </button>
             <button
@@ -398,7 +382,6 @@ export const DailyHarvestEntryView: React.FC = () => {
                 transition: 'all 0.15s ease',
               }}
             >
-              <Sunset size={13} />
               <span>{t('dailyHarvest.afternoonBtn')}</span>
             </button>
           </div>
@@ -507,7 +490,6 @@ export const DailyHarvestEntryView: React.FC = () => {
               boxShadow: '0 2px 4px rgba(31, 107, 82, 0.15)',
             }}
           >
-            <Save size={14} />
             <span>{t('dailyHarvest.btnSaveAll', { field: selectedField })}</span>
           </button>
         </div>
@@ -531,7 +513,6 @@ export const DailyHarvestEntryView: React.FC = () => {
               {filteredWorkers.length === 0 ? (
                 <tr>
                   <td colSpan={8} style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)' }}>
-                    <Users size={32} style={{ margin: '0 auto 8px auto', opacity: 0.4 }} />
                     <p style={{ margin: 0 }}>{t('dailyHarvest.noHarvestersFound', { field: selectedField })}</p>
                   </td>
                 </tr>
@@ -630,7 +611,6 @@ export const DailyHarvestEntryView: React.FC = () => {
                             fontSize: '12px',
                           }}
                         >
-                          <Scale size={12} />
                           {netWeight > 0 ? `${netWeight.toFixed(1)} kg` : '0.0 kg'}
                         </span>
                       </td>
@@ -672,7 +652,6 @@ export const DailyHarvestEntryView: React.FC = () => {
                               fontWeight: 600,
                             }}
                           >
-                            <CheckCircle2 size={13} color="var(--emerald-600)" />
                             {t('dailyHarvest.statusWeighed')} ({existing.netWeightKg} kg)
                           </span>
                         ) : (
@@ -700,7 +679,6 @@ export const DailyHarvestEntryView: React.FC = () => {
                             transition: 'all 0.15s ease',
                           }}
                         >
-                          <Save size={12} />
                           <span>{existing ? t('dailyHarvest.btnUpdateRow') : t('dailyHarvest.btnSaveRow')}</span>
                         </button>
                       </td>

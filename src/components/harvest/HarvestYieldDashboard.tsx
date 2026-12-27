@@ -1,9 +1,4 @@
 import React, { useMemo } from 'react'
-import {
-  BarChart3,
-  Calendar,
-  Layers,
-} from 'lucide-react'
 import { Badge } from '../common/Badge'
 import { WeighInModal } from './WeighInModal'
 import { useHarvest } from '../../context/HarvestContext'
@@ -351,7 +346,6 @@ export const HarvestYieldDashboard: React.FC = () => {
       <div className="erp-content-card">
         <div className="erp-content-card__header-simple">
           <div className="card-title-group">
-            <BarChart3 size={17} />
             <h3>
               {isSingleDivision
                 ? (locale === 'si' ? `${localizedActiveDivision} ක්ෂේත්‍ර කොටස් අස්වනු සංසන්දනය (අද)` : `${activeDivision} Field Block Yield Comparison (Today's Crop)`)
@@ -463,7 +457,6 @@ export const HarvestYieldDashboard: React.FC = () => {
       <div className="erp-content-card">
         <div className="erp-content-card__header">
           <div className="card-title-group">
-            <Calendar size={16} />
             <h3>
               {isSingleDivision
                 ? t('harvest.titleSingle', { division: localizedActiveDivision })
@@ -479,7 +472,6 @@ export const HarvestYieldDashboard: React.FC = () => {
                 className="division-lock-pill"
                 title={`Jurisdiction strictly scoped to ${managerDivision} Division`}
               >
-                <Layers size={13} />
                 <span>{localizedManagerDivision}</span>
               </div>
             ) : (

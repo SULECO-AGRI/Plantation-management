@@ -3,7 +3,6 @@ import L from 'leaflet'
 import 'leaflet-draw'
 import 'leaflet-draw/dist/leaflet.draw.css'
 import {
-  Check,
   Circle,
   Download,
   Edit3,
@@ -431,7 +430,7 @@ export function MapDrawToolbar({
                 }}
                 title={t('draw.finish')}
               >
-                <Check size={13} /> {t('draw.finish')}
+                {t('draw.finish')}
               </button>
             )}
             <button

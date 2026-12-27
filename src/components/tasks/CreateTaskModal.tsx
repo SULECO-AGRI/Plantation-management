@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react'
-import { Plus } from 'lucide-react'
 import { Modal } from '../common/Modal'
 import { useTask } from '../../context/TaskContext'
 import { useAuth } from '../../context/AuthContext'
@@ -139,7 +138,6 @@ export const CreateTaskModal: React.FC<CreateTaskModalProps> = ({
           ? t('tasks.modalSubtitleAdmin')
           : t('tasks.modalSubtitleManager', { division: localizedDivision })
       }
-      icon={<Plus size={18} />}
       maxWidth="md"
     >
       <form onSubmit={handleSubmit} className="simple-task-form">

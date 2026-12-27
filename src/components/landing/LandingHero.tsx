@@ -1,98 +1,94 @@
-import { ArrowRight, ArrowUpRight, Award, Leaf, Sprout } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from '../../context/LanguageContext'
-import { LandingNav } from './LandingNav'
+import { DIVISION_SHAPES } from './divisionShapes'
 
 export function LandingHero() {
   const { t } = useTranslation()
 
+  // "5 Divisions · 218 Field Polygons" -> headline figure and supporting line
+  const [divisionCount, plotCount] = t('landing.about.badgeSubtitle').split('·').map((part) => part.trim())
+
   return (
     <section className="hero-section">
-      <LandingNav />
+      <div className="hero-cover">
+        <img
+          src="/images/hero_right.jpg"
+          alt={t('landing.hero.mountainSlopesAlt')}
+          className="hero-cover__img"
+          fetchPriority="high"
+        />
 
-      <div className="hero-container">
-        {/* Main Hero Header */}
-        <div className="hero-header">
-          <h1 className="hero-title">
-            {t('landing.hero.title')}
-          </h1>
+        <div className="hero-container hero-cover__content">
+          <h1 className="hero-title">{t('landing.hero.title')}</h1>
 
-          <div className="hero-subtitle-wrap">
-            <p className="hero-subtitle">
-              {t('landing.hero.subtitle')}
-            </p>
-            <Link to="/map" className="hero-circle-btn" aria-label={t('landing.hero.exploreMap')}>
-              <ArrowUpRight size={20} />
-            </Link>
+          <div className="hero-lede">
+            <p className="hero-subtitle">{t('landing.hero.subtitle')}</p>
+            <div className="hero-actions">
+              <Link to="/map" className="btn hero-btn hero-btn--primary">
+                <span>{t('landing.hero.exploreMap')}</span>
+              </Link>
+              <a href="#offerings" className="btn hero-btn hero-btn--outline">
+                {t('landing.services')}
+              </a>
+            </div>
           </div>
         </div>
 
-        {/* 3-Column Hero Feature Grid */}
-        <div className="hero-grid">
-          {/* Left Column: Tall image with bottom card overlay */}
-          <div className="hero-card hero-card--tall">
-            <div
-              className="hero-card__bg"
-              style={{ backgroundImage: "url('/images/hero_left.jpg')" }}
-            />
-            <div className="hero-card__overlay">
-              <h3>{t('landing.hero.cardLeftTitle')}</h3>
+        {/* The estate's five divisions, each drawn from its surveyed boundary */}
+        <div className="hero-divisions">
+          <div className="hero-container hero-divisions__grid">
+            <p className="hero-divisions__lead">
+              <strong>{divisionCount}</strong>
+              <span>{plotCount}</span>
+            </p>
+            {DIVISION_SHAPES.map(({ key, acres, path }) => (
+              <Link key={key} to="/map" className="hero-division">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path d={path} />
+                </svg>
+                <span className="hero-division__text">
+                  <strong>{t(`layers.${key}`)}</strong>
+                  <span>
+                    {acres} {t('featureDetail.acres')}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="hero-container">
+        <div className="hero-story">
+          <article className="hero-feature">
+            <img src="/images/hero_left.jpg" alt="" className="hero-feature__img" />
+            <div className="hero-feature__body">
+              <h2>{t('landing.hero.cardLeftTitle')}</h2>
               <p>{t('landing.hero.cardLeftDesc')}</p>
-              <Link to="/map" className="hero-card__link">
+              <Link to="/map" className="hero-feature__link">
                 <span>{t('landing.hero.learnMore')}</span>
-                <ArrowRight size={14} />
               </Link>
             </div>
-          </div>
+          </article>
 
-          {/* Center Column: Top card + Bottom image */}
-          <div className="hero-col hero-col--center">
-            <div className="hero-info-card">
-              <div className="hero-info-card__body">
-                <div className="hero-info-card__icon">
-                  <Sprout size={22} />
-                </div>
-                <h4>{t('landing.hero.naturalFarmingTitle')}</h4>
+          <div className="hero-notes">
+            <article className="hero-note">
+              <img src="/images/hero_center.jpg" alt={t('landing.hero.macroShootAlt')} />
+              <div>
+                <h2>{t('landing.hero.naturalFarmingTitle')}</h2>
                 <p>{t('landing.hero.naturalFarmingDesc')}</p>
               </div>
-            </div>
-
-            <div className="hero-img-card">
-              <img
-                src="/images/hero_center.jpg"
-                alt={t('landing.hero.macroShootAlt')}
-                loading="eager"
-              />
-            </div>
-          </div>
-
-          {/* Right Column: Top image + Bottom card */}
-          <div className="hero-col hero-col--right">
-            <div className="hero-img-card">
-              <img
-                src="/images/hero_right.jpg"
-                alt={t('landing.hero.mountainSlopesAlt')}
-                loading="eager"
-              />
-            </div>
-
-            <div className="hero-info-card">
-              <div className="hero-info-card__body">
-                <div className="hero-info-card__icon">
-                  <Award size={22} />
-                </div>
-                <h4>{t('landing.hero.qualityProductsTitle')}</h4>
+            </article>
+            <article className="hero-note">
+              <img src="/images/feature_harvest.jpg" alt="" />
+              <div>
+                <h2>{t('landing.hero.qualityProductsTitle')}</h2>
                 <p>{t('landing.hero.qualityProductsDesc')}</p>
               </div>
-              <Link to="/map" className="btn btn--secondary btn--sm">
-                <Leaf size={14} />
-                <span>{t('landing.hero.exploreMap')}</span>
-              </Link>
-            </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
   )
 }
-

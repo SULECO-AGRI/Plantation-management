@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react'
-import { Plus, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { TaskCard } from './TaskCard'
 import { CreateTaskModal } from './CreateTaskModal'
 import { useTask } from '../../context/TaskContext'
@@ -148,7 +148,6 @@ export const TaskKanbanBoard: React.FC = () => {
             className="simple-btn-primary"
             onClick={() => setIsCreateModalOpen(true)}
           >
-            <Plus size={16} />
             <span>{t('tasks.addTask')}</span>
           </button>
         )}
